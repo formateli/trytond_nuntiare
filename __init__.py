@@ -27,25 +27,3 @@ except ImportError:
             "or module is located under trytond.modules.nuntiare.lib, " \
             "or environment variable 'NUNTIARE_MODULE' is set."
         raise Exception(msg)
-
-from trytond.pool import Pool
-from . import configuration
-from . import print_parameter
-from . import res_user
-from . import res_group
-
-def register():
-    Pool.register(
-        configuration.Configuration,
-        print_parameter.PrintParameter,
-        print_parameter.PrintParameterDate,
-        print_parameter.PrintParameterDates,
-        module='nuntiare', type_='model')
-    Pool.register(
-        res_user.PrintResUser,
-        res_group.PrintResGroup,
-        module='nuntiare', type_='wizard')
-    Pool.register(
-        res_user.ResUserReport,
-        res_group.ResGroupReport,
-        module='nuntiare', type_='report')
